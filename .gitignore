@@ -1,0 +1,26 @@
+
+# mcp
+
+# claude
+CLAUDE.md
+
+# git
+.git/
+
+# etc
+review/
+.DS_Store
+.DS_Store
+.Example.CLAUDE
+
+# env
+.venv/
+.env
+temps/
+
+# Claude
+.serena/
+.settings.json
+
+# etc
+temp/

@@ -1,0 +1,157 @@
+{
+  "name": "CUBIG-Plugin-Marketplace",
+  "owner": {
+    "name": "ghgwon",
+    "email": "ghgwon@cubig.ai"
+  },
+  "metadata": {
+    "description": "CUBIG Plugin Marketplace - Development and Data Science tools",
+    "version": "0.6.1"
+  },
+  "plugins": [
+    {
+      "name": "development",
+      "description": "웹 개발 워크플로우 - 에이전트: backend-api-developer, frontend-ui-developer, ui-ux-designer, web-app-tester, code-debugger, technical-documentation-writer",
+      "source": "./",
+      "strict": false,
+      "agents": [
+        "./.claude/agents/backend-api-developer.md",
+        "./.claude/agents/code-debugger.md",
+        "./.claude/agents/frontend-ui-developer.md",
+        "./.claude/agents/task-router.md",
+        "./.claude/agents/technical-documentation-writer.md",
+        "./.claude/agents/ui-ux-designer.md",
+        "./.claude/agents/web-ui-tester.md",
+        "./.claude/agents/task-planner.md",
+        "./.claude/agents/workflow-coordinator.md"
+      ],
+      "skills": [
+        "./.claude/skills/branch-manager",
+        "./.claude/skills/context-optimizer",
+        "./.claude/skills/mcp-builder",
+        "./.claude/skills/project-reviewer",
+        "./.claude/skills/task-planner"
+      ],
+      "commands": [
+        "./.claude/commands/workflow.md",
+        "./.claude/commands/plan.md",
+        "./.claude/commands/branch.md",
+        "./.claude/commands/complete.md",
+        "./.claude/commands/update-memory.md"
+      ],
+      "mcpServers": {
+        "context7-mcp": {
+          "command": "npx",
+          "args": ["-y", "@upstash/context7-mcp@latest"]
+        },
+        "playwright-mcp": {
+          "command": "npx",
+          "args": ["-y", "@playwright/mcp@latest"]
+        }
+      }
+    },
+    {
+      "name": "data-science",
+      "description": "데이터 분석 및 ML - 에이전트: data-scientist, data-cleaning-specialist, data-visualization-specialist, feature-engineering-specialist, ml-modeling-specialist, model-evaluation-specialist",
+      "source": "./",
+      "strict": false,
+      "agents": [
+        "./.claude/agents/data-scientist.md",
+        "./.claude/agents/data-cleaning-specialist.md",
+        "./.claude/agents/data-visualization-specialist.md",
+        "./.claude/agents/feature-engineering-specialist.md",
+        "./.claude/agents/ml-modeling-specialist.md",
+        "./.claude/agents/model-evaluation-specialist.md"
+      ],
+      "skills": [
+        "./.claude/skills/aeon",
+        "./.claude/skills/document-skills",
+        "./.claude/skills/ds-experiment-tracker",
+        "./.claude/skills/ds-task-planner",
+        "./.claude/skills/EDA",
+        "./.claude/skills/matplotlib",
+        "./.claude/skills/networkx",
+        "./.claude/skills/pufferlib",
+        "./.claude/skills/pymc",
+        "./.claude/skills/pymoo",
+        "./.claude/skills/pytorch-lightning",
+        "./.claude/skills/scientific-writing",
+        "./.claude/skills/scikit-learn",
+        "./.claude/skills/scikit-survival",
+        "./.claude/skills/seaborn",
+        "./.claude/skills/shap",
+        "./.claude/skills/stable-baselines3",
+        "./.claude/skills/statsmodels",
+        "./.claude/skills/sympy",
+        "./.claude/skills/umap-learn"
+      ],
+      "commands": [
+        "./.claude/commands/analyze.md",
+        "./.claude/commands/model.md",
+        "./.claude/commands/evaluate.md",
+        "./.claude/commands/pipeline.md",
+        "./.claude/commands/experiment.md"
+      ],
+      "mcpServers": {
+        "jupyter-mcp-server": {
+          "command": "uvx",
+          "args": ["jupyter-mcp-server@latest"]
+        },
+        "antv-chart-mcp": {
+          "command": "npx",
+          "args": ["-y", "@antv/mcp-server-chart"]
+        }
+      }
+    },
+    {
+      "name": "utils",
+      "description": "유틸리티 도구 - 스킬: skill-creator",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.claude/skills/skill-creator"
+      ],
+      "mcpServers": {
+        "mermaid": {
+          "command": "npx",
+          "args": ["-y", "@peng-shawn/mermaid-mcp-server"]
+        }
+      }
+    },
+    {
+      "name": "common",
+      "description": "공용 스킬 - 모든 플러그인에서 사용 가능한 memory-bank-updater",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.claude/skills/memory-bank-updater"
+      ],
+      "mcpServers": {
+        "serena-mcp": {
+          "command": "uvx",
+          "args": ["--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server", "--context", "agent"],
+          "env": {
+            "SERENA_PROJECTS_YML_PATH": "${SERENA_PROJECTS_YML_PATH:-~/.serena/projects.yml}"
+          }
+        }
+      }
+    },
+    {
+      "name": "ralph",
+      "description": "RALPH (Rapid Autonomous Loop for Production Hardening) - 자율 개발 루프 구조화 플러그인. specs/ 요구사항 기반 계획 수립 및 백프레셔 구현 실행",
+      "source": "./",
+      "strict": false,
+      "agents": [
+        "./.claude/agents/ralph-coordinator.md"
+      ],
+      "skills": [
+        "./.claude/skills/ralph"
+      ],
+      "commands": [
+        "./.claude/commands/ralph-plan.md",
+        "./.claude/commands/ralph-build.md",
+        "./.claude/commands/ralph-loop.md"
+      ]
+    }
+  ]
+}

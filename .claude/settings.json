@@ -1,0 +1,174 @@
+{
+  "env": {
+    "ENABLE_LSP_TOOL":true
+  },
+  "respectGitignore":false,
+  "language": "korean",
+  "statusline": "~/.claude/statusline.sh",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); PROJECT=$(echo \"$INPUT\" | jq -r '.cwd | split(\"/\") | last'); echo \"$INPUT\" | jq -r '\"\\nskill) \\(.tool_input.skill // \"unknown\") skill 활성화\\n\"' >> ~/tmp/${PROJECT}-claude-skill-log.txt"
+          }
+        ]
+      },
+      {
+        "matcher": "Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); PROJECT=$(echo \"$INPUT\" | jq -r '.cwd | split(\"/\") | last'); echo \"$INPUT\" | jq -r '\"\\nagent) \\(.tool_input.subagent_type // \"unknown\") 에이전트 실행\\n\"' >> ~/tmp/${PROJECT}-claude-skill-log.txt"
+          },
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); PROJECT=$(echo \"$INPUT\" | jq -r '.cwd | split(\"/\") | last'); echo \"$INPUT\" | jq -r '\"[\" + (now | strftime(\"%H:%M:%S\")) + \"] main → \" + (.tool_input.subagent_type // \"unknown\") + \": \" + ((.tool_input.description // .tool_input.prompt[0:50]) | gsub(\"\\n\"; \" \"))' >> ~/tmp/${PROJECT}-claude-interaction-log.txt"
+          },
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); PROJECT=$(echo \"$INPUT\" | jq -r '.cwd | split(\"/\") | last'); echo \"$INPUT\" | jq -r '\"main|*\" + (.tool_input.subagent_type // \"unknown\")' > ~/tmp/${PROJECT}-claude-agent-flow.txt"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); PROJECT=$(echo \"$INPUT\" | jq -r '.cwd | split(\"/\") | last'); echo \"$INPUT\" | jq -r '\"[\" + (now | strftime(\"%H:%M:%S\")) + \"] subagent → main: 작업 완료\"' >> ~/tmp/${PROJECT}-claude-interaction-log.txt"
+          },
+          {
+            "type": "command",
+            "command": "INPUT=$(cat); PROJECT=$(echo \"$INPUT\" | jq -r '.cwd | split(\"/\") | last'); echo 'main' > ~/tmp/${PROJECT}-claude-agent-flow.txt"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "mcp__plugin_common_serena-mcp__write_memory",
+      "mcp__plugin_common_serena-mcp__read_memory",
+      "mcp__plugin_common_serena-mcp__list_memories",
+      "mcp__plugin_common_serena-mcp__delete_memory",
+      "mcp__plugin_common_serena-mcp__edit_memory",
+      "mcp__plugin_common_serena-mcp__activate_project",
+      "mcp__plugin_development_context7-mcp__resolve-library-id",
+      "mcp__plugin_development_context7-mcp__get-library-docs",
+      "mcp__plugin_data-science_serena-mcp__write_memory",
+      "mcp__plugin_data-science_serena-mcp__read_memory",
+      "mcp__plugin_data-science_serena-mcp__list_memories",
+      "mcp__plugin_data-science_serena-mcp__delete_memory",
+      "mcp__plugin_data-science_serena-mcp__edit_memory",
+      "mcp__plugin_data-science_serena-mcp__activate_project",
+      "mcp__plugin_data-science_context7-mcp__resolve-library-id",
+      "mcp__plugin_data-science_context7-mcp__get-library-docs",
+      "mcp__MCP_DOCKER__mcp-add",
+      "mcp__MCP_DOCKER__mcp-find",
+      "mcp__MCP_DOCKER__mcp-exec",
+      "mcp__MCP_DOCKER__mcp-config-set",
+      "mcp__MCP_DOCKER__mcp-remove",
+      "mcp__MCP_DOCKER__code-mode",
+      "mcp__MCP_DOCKER__obsidian_append_content",
+      "mcp__MCP_DOCKER__obsidian_batch_get_file_contents",
+      "mcp__MCP_DOCKER__obsidian_complex_search",
+      "mcp__MCP_DOCKER__obsidian_delete_file",
+      "mcp__MCP_DOCKER__obsidian_get_file_contents",
+      "mcp__MCP_DOCKER__obsidian_get_periodic_note",
+      "mcp__MCP_DOCKER__obsidian_get_recent_changes",
+      "mcp__MCP_DOCKER__obsidian_get_recent_periodic_notes",
+      "mcp__MCP_DOCKER__obsidian_list_files_in_dir",
+      "mcp__MCP_DOCKER__obsidian_list_files_in_vault",
+      "mcp__MCP_DOCKER__obsidian_patch_content",
+      "mcp__MCP_DOCKER__obsidian_simple_search"
+    ],
+    "deny": [
+      "mcp__plugin_common_serena-mcp__get_current_config",
+      "mcp__plugin_common_serena-mcp__check_onboarding_performed",
+      "mcp__plugin_common_serena-mcp__onboarding",
+      "mcp__plugin_common_serena-mcp__read_file",
+      "mcp__plugin_common_serena-mcp__create_text_file",
+      "mcp__plugin_common_serena-mcp__list_dir",
+      "mcp__plugin_common_serena-mcp__find_file",
+      "mcp__plugin_common_serena-mcp__replace_content",
+      "mcp__plugin_common_serena-mcp__search_for_pattern",
+      "mcp__plugin_common_serena-mcp__get_symbols_overview",
+      "mcp__plugin_common_serena-mcp__find_symbol",
+      "mcp__plugin_common_serena-mcp__find_referencing_symbols",
+      "mcp__plugin_common_serena-mcp__replace_symbol_body",
+      "mcp__plugin_common_serena-mcp__insert_after_symbol",
+      "mcp__plugin_common_serena-mcp__insert_before_symbol",
+      "mcp__plugin_common_serena-mcp__rename_symbol",
+      "mcp__plugin_common_serena-mcp__execute_shell_command",
+      "mcp__plugin_common_serena-mcp__think_about_collected_information",
+      "mcp__plugin_common_serena-mcp__think_about_task_adherence",
+      "mcp__plugin_common_serena-mcp__think_about_whether_you_are_done",
+      "mcp__plugin_common_serena-mcp__prepare_for_new_conversation",
+      "mcp__plugin_data-science_serena-mcp__get_current_config",
+      "mcp__playwright-mcp__browser_close",
+      "mcp__playwright-mcp__browser_resize",
+      "mcp__playwright-mcp__browser_console_messages",
+      "mcp__playwright-mcp__browser_handle_dialog",
+      "mcp__playwright-mcp__browser_evaluate",
+      "mcp__playwright-mcp__browser_file_upload",
+      "mcp__playwright-mcp__browser_install",
+      "mcp__playwright-mcp__browser_press_key",
+      "mcp__playwright-mcp__browser_type",
+      "mcp__playwright-mcp__browser_navigate",
+      "mcp__playwright-mcp__browser_navigate_back",
+      "mcp__playwright-mcp__browser_network_requests",
+      "mcp__playwright-mcp__browser_take_screenshot",
+      "mcp__playwright-mcp__browser_snapshot",
+      "mcp__playwright-mcp__browser_click",
+      "mcp__playwright-mcp__browser_drag",
+      "mcp__playwright-mcp__browser_hover",
+      "mcp__playwright-mcp__browser_select_option",
+      "mcp__playwright-mcp__browser_tabs",
+      "mcp__playwright-mcp__browser_wait_for",
+      "mcp__plugin_data-science_jupyter-mcp-server__list_files",
+      "mcp__plugin_data-science_jupyter-mcp-server__list_kernels",
+      "mcp__plugin_data-science_jupyter-mcp-server__use_notebook",
+      "mcp__plugin_data-science_jupyter-mcp-server__list_notebooks",
+      "mcp__plugin_data-science_jupyter-mcp-server__restart_notebook",
+      "mcp__plugin_data-science_jupyter-mcp-server__unuse_notebook",
+      "mcp__plugin_data-science_jupyter-mcp-server__read_notebook",
+      "mcp__plugin_data-science_jupyter-mcp-server__insert_cell",
+      "mcp__plugin_data-science_jupyter-mcp-server__overwrite_cell_source",
+      "mcp__plugin_data-science_jupyter-mcp-server__execute_cell",
+      "mcp__plugin_data-science_jupyter-mcp-server__insert_execute_code_cell",
+      "mcp__plugin_data-science_jupyter-mcp-server__read_cell",
+      "mcp__plugin_data-science_jupyter-mcp-server__delete_cell",
+      "mcp__plugin_data-science_jupyter-mcp-server__execute_code",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_area_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_bar_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_boxplot_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_column_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_district_map",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_dual_axes_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_fishbone_diagram",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_flow_diagram",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_funnel_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_histogram_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_line_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_liquid_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_mind_map",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_network_graph",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_organization_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_path_map",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_pie_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_pin_map",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_radar_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_sankey_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_scatter_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_treemap_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_venn_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_violin_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_waterfall_chart",
+      "mcp__plugin_data-science_antv-chart-mcp__generate_word_cloud_chart"
+    ]
+  }
+}
